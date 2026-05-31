@@ -21,6 +21,7 @@ public class Main {
 
       builtinsList.add("exit");
       builtinsList.add("echo");
+      builtinsList.add("type");
 
       Map typesMap = new HashMap<String, List>();
       typesMap.put("builtins", builtinsList);
