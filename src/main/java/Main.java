@@ -16,7 +16,7 @@ public class Main {
       // System.out.println("Input: " + input);
 
       switch (input) {
-        case input.equals("exit"):
+        case "exit":
           running = false;
           break;
 
