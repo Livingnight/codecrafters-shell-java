@@ -15,14 +15,10 @@ public class Main {
 
       // System.out.println("Input: " + input);
 
-      switch (input) {
-        case "exit":
-          running = false;
-          break;
-
-        default:
-          System.out.println(input + ": command not found");
-          break;
+      if (input.equals("exit")) {
+        running = false;
+      } else {
+        System.out.println(input + ": unknown command");
       }
     }
   }
