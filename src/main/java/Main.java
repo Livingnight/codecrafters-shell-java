@@ -13,11 +13,11 @@ public class Main {
 
       String input = scanner.nextLine();
 
-      System.out.println("Input: " + input);
+      // System.out.println("Input: " + input);
 
       if (input.equals("exit")) {
         running = false;
-        System.out.println("Boolean running: " + running);
+        // System.out.println("Boolean running: " + running);
       } else {
 
         System.out.println(input + ": command not found");
