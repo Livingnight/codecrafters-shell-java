@@ -13,7 +13,12 @@ public class Main {
 
       String input = scanner.nextLine();
 
-      System.out.println(input + ": command not found");
+      if (input == "exit") {
+        running = false;
+      } else {
+
+        System.out.println(input + ": command not found");
+      }
     }
   }
 }
