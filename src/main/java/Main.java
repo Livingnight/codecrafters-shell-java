@@ -15,12 +15,14 @@ public class Main {
 
       // System.out.println("Input: " + input);
 
-      if (input.equals("exit")) {
-        running = false;
-        // System.out.println("Boolean running: " + running);
-      } else {
+      switch (input) {
+        case input.equals("exit"):
+          running = false;
+          break;
 
-        System.out.println(input + ": command not found");
+        default:
+          System.out.println(input + ": command not found");
+          break;
       }
     }
   }
