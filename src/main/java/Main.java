@@ -4,12 +4,16 @@ public class Main {
 
   public static void main(String[] args) throws Exception {
 
-    System.out.print("$ ");
+    Boolean running = true;
 
     Scanner scanner = new Scanner(System.in);
 
-    String input = scanner.nextLine();
+    while (running) {
+      System.out.print("$ ");
 
-    System.out.println(input + ": command not found");
+      String input = scanner.nextLine();
+
+      System.out.println(input + ": command not found");
+    }
   }
 }
