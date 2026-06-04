@@ -53,7 +53,7 @@ public class Main {
 
           } else {
 
-            Path pathCandidate = Path.of(pathValue, commandSubStrings[1]);
+            Path pathCandidate;
             // System.out.println("command sub string: " + commandSubStrings[1]);
             // System.out.println("path candidate: " + pathCandidate);
             boolean fileExists = Files.isRegularFile(pathCandidate);
@@ -63,6 +63,7 @@ public class Main {
             for (String pathValue : separatedPathValues) {
 
               try {
+                pathCandidate = Path.of(pathValue, commandSubStrings[1]);
 
                 if (fileExists && fileIsExecutable) {
 
