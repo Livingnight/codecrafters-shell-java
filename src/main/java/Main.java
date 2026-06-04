@@ -48,7 +48,7 @@ public class Main {
 
           if (builtInsList.contains(commandSubStrings[1])) {
 
-            System.out.println("I made it to the builtins! Weeeeeeeeeeeeeeeeeeee!");
+            // System.out.println("I made it to the builtins! Weeeeeeeeeeeeeeeeeeee!");
             System.out.println(input.substring(5) + " is a shell builtin");
 
           } else {
@@ -59,6 +59,8 @@ public class Main {
             // System.out.println("file exists: " + fileExists);
             boolean fileIsExecutable = false;
             // System.out.println("file is executable: " + fileExists);
+            String pathToCommand;
+
             for (String pathValue : separatedPathValues) {
 
               try {
@@ -69,6 +71,7 @@ public class Main {
                 {
                   fileExists = true;
                   fileIsExecutable = true;
+                  pathToCommand = pathCandidate;
                   break;
                 }
 
