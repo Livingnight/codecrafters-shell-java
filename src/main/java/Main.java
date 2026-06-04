@@ -1,14 +1,9 @@
-import java.io.File;
-import java.io.FileNotFoundException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
-
-import jdk.internal.agent.FileSystem;
-import jdk.internal.agent.FileSystemImpl;
 
 public class Main {
 
@@ -58,43 +53,37 @@ public class Main {
 
           } else {
 
-
-            try {
-              Files.isRegularFile()
-              Files.isExecutable()
-              
-            } catch (FileNotFoundException e) {
-              System.out.println(e);
-              break;
-            }
-
             for (String pathValue : separatedPathValues) {
 
-              Path pathCandidate = Path.of(pathValue, commandSubStrings[1]);
-              boolean fileExists = Files.isRegularFile(pathCandidate);
-              boolean fileIsExecutable = Files.isExecutable(pathCandidate);
+              try {
+                Path pathCandidate = Path.of(pathValue, commandSubStrings[1]);
+                boolean fileExists = Files.isRegularFile(pathCandidate);
+                boolean fileIsExecutable = Files.isExecutable(pathCandidate);
 
-              System.out.println(pathValue);
+                System.out.println(pathValue);
 
-              if (fileExists && fileIsExecutable) {
+                if (fileExists && fileIsExecutable) {
 
-                System.out.println(commandSubStrings[1] + " is " + pathValue);
+                  System.out.println(commandSubStrings[1] + " is " + pathValue);
 
-              } 
-              // else if (fileExists) {
-              //
-              //   System.out.println();
-              //
-              // } 
-              else {
+                }
+                // else if (fileExists) {
+                //
+                //   System.out.println();
+                //
+                // }
+                else {
 
-                System.out.println(input.substring(5) + ": not found");
+                  System.out.println(input.substring(5) + ": not found");
+                }
+
+              } catch (Exception e) {
+                // TODO: handle exception
               }
             }
           }
         }
       } else {
-
 
         System.out.println(commandSubStrings[0]);
         System.out.println(commandSubStrings[0] + ": command not found");
