@@ -72,7 +72,6 @@ public class Main {
                   fileExists = true;
                   fileIsExecutable = true;
                   pathToCommand = pathValue;
-                  break;
                 }
 
               } catch (Exception e) {
