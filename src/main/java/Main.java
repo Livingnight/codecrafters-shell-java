@@ -1,8 +1,14 @@
-import java.util.ArrayList;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
+
+import jdk.internal.agent.FileSystem;
+import jdk.internal.agent.FileSystemImpl;
 
 public class Main {
 
@@ -17,30 +23,81 @@ public class Main {
 
       String input = scanner.nextLine();
 
-      List builtinsList = new ArrayList<>();
+      List<String> builtinsList = List.of("exit", "echo", "type");
 
-      builtinsList.add("exit");
-      builtinsList.add("echo");
-      builtinsList.add("type");
-
-      Map typesMap = new HashMap<String, List>();
+      Map<String, List<String>> typesMap = new HashMap();
       typesMap.put("builtins", builtinsList);
 
-      // System.out.println("Input: " + input);
+      // System.out.println(System.getenv("PATH"));
 
+      String[] separatedPathValues = System.getenv("PATH").split(":");
+      String[] commandSubStrings = input.split(" ");
+
+      // testing for exit command
       if (input.equals("exit")) {
-        running = false;
-      } else if (input.startsWith("echo ")) {
-        System.out.println(input.substring(5));
-      } else if (input.startsWith("type ")) {
-        if (builtinsList.contains(input.substring(5))) {
 
-          System.out.println(input.substring(5) + " is a shell builtin");
-        } else {
-          System.out.println(input.substring(5) + ": not found");
+        // changing running state to false if exit command given
+        running = false;
+
+        // testing to for echo command
+      } else if (input.startsWith("echo ")) {
+
+        // printing out everything following the echo command if input starts with echo
+        System.out.println(input.substring(5));
+
+        // testing if input string starts with 'type'
+      } else if (input.startsWith("type ")) {
+        if (typesMap.containsKey("builtins")) {
+
+          List<String> builtInsList = typesMap.get("builtins");
+
+          if (builtInsList.contains(commandSubStrings[1])) {
+
+            System.out.println("I made it to the builtins! Weeeeeeeeeeeeeeeeeeee!");
+            System.out.println(input.substring(5) + " is a shell builtin");
+
+          } else {
+
+
+            try {
+              Files.isRegularFile()
+              Files.isExecutable()
+              
+            } catch (FileNotFoundException e) {
+              System.out.println(e);
+              break;
+            }
+
+            for (String pathValue : separatedPathValues) {
+
+              Path pathCandidate = Path.of(pathValue, commandSubStrings[1]);
+              boolean fileExists = Files.isRegularFile(pathCandidate);
+              boolean fileIsExecutable = Files.isExecutable(pathCandidate);
+
+              System.out.println(pathValue);
+
+              if (fileExists && fileIsExecutable) {
+
+                System.out.println(commandSubStrings[1] + " is " + pathValue);
+
+              } 
+              // else if (fileExists) {
+              //
+              //   System.out.println();
+              //
+              // } 
+              else {
+
+                System.out.println(input.substring(5) + ": not found");
+              }
+            }
+          }
         }
       } else {
-        System.out.println(input + ": command not found");
+
+
+        System.out.println(commandSubStrings[0]);
+        System.out.println(commandSubStrings[0] + ": command not found");
       }
     }
   }
