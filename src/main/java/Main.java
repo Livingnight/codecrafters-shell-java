@@ -59,7 +59,7 @@ public class Main {
             // System.out.println("file exists: " + fileExists);
             boolean fileIsExecutable = false;
             // System.out.println("file is executable: " + fileExists);
-            String pathToCommand;
+            String pathToCommand = "";
 
             for (String pathValue : separatedPathValues) {
 
