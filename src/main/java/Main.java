@@ -53,20 +53,21 @@ public class Main {
 
           } else {
 
+            Path pathCandidate = Path.of(pathValue, commandSubStrings[1]);
+            // System.out.println("command sub string: " + commandSubStrings[1]);
+            // System.out.println("path candidate: " + pathCandidate);
+            boolean fileExists = Files.isRegularFile(pathCandidate);
+            // System.out.println("file exists: " + fileExists);
+            boolean fileIsExecutable = Files.isExecutable(pathCandidate);
+            // System.out.println("file is executable: " + fileExists);
             for (String pathValue : separatedPathValues) {
 
               try {
-                Path pathCandidate = Path.of(pathValue, commandSubStrings[1]);
-                // System.out.println("command sub string: " + commandSubStrings[1]);
-                // System.out.println("path candidate: " + pathCandidate);
-                boolean fileExists = Files.isRegularFile(pathCandidate);
-                // System.out.println("file exists: " + fileExists);
-                boolean fileIsExecutable = Files.isExecutable(pathCandidate);
-                // System.out.println("file is executable: " + fileExists);
 
                 if (fileExists && fileIsExecutable) {
 
                   System.out.println(commandSubStrings[1] + " is " + pathCandidate);
+                  break;
 
                 }
                 // else if (fileExists) {
