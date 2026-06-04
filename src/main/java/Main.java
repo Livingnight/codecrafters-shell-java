@@ -78,7 +78,7 @@ public class Main {
                 // TODO: handle exception
               }
             }
-            if (fileIsExecutable) {
+            if (fileExists && fileIsExecutable) {
               System.out.println(commandSubStrings[1] + " is " + pathToCommand);
             } else {
               System.out.println(input.substring(5) + ": not found");
