@@ -71,7 +71,7 @@ public class Main {
                 {
                   fileExists = true;
                   fileIsExecutable = true;
-                  pathToCommand = pathValue;
+                  pathToCommand = pathCandidate.toString();
                 }
 
               } catch (Exception e) {
