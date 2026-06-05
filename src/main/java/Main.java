@@ -71,7 +71,7 @@ public class Main {
                 {
                   fileExists = true;
                   fileIsExecutable = true;
-                  System.out.println("Path Candidate: " + pathCandidate.toString());
+                  // System.out.println("Path Candidate: " + pathCandidate.toString());
                   pathToCommand = pathCandidate.toString();
                 }
 
@@ -80,7 +80,7 @@ public class Main {
               }
             }
             if (fileExists && fileIsExecutable) {
-              System.out.println("Path To Command is : " + pathToCommand);
+              // System.out.println("Path To Command is : " + pathToCommand);
               System.out.println(commandSubStrings[1] + " is " + pathToCommand);
             } else {
               System.out.println(input.substring(5) + ": not found");
