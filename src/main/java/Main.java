@@ -73,7 +73,6 @@ public class Main {
                   fileIsExecutable = true;
                   // System.out.println("Path Candidate: " + pathCandidate.toString());
                   pathToCommand = pathCandidate.toString();
-                  break;
                 }
 
               } catch (Exception e) {
