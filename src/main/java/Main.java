@@ -71,6 +71,7 @@ public class Main {
                 {
                   fileExists = true;
                   fileIsExecutable = true;
+                  System.out.println("Path Candidate: " + pathCandidate.toString());
                   pathToCommand = pathCandidate.toString();
                 }
 
