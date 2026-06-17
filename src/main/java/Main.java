@@ -56,6 +56,7 @@ public class Main {
             // System.out.println("command sub string: " + commandSubStrings[1]);
             // System.out.println("path candidate: " + pathCandidate);
             boolean fileExists = false;
+
             // System.out.println("file exists: " + fileExists);
             boolean fileIsExecutable = false;
             // System.out.println("file is executable: " + fileExists);
@@ -82,6 +83,7 @@ public class Main {
             if (fileExists && fileIsExecutable) {
               // System.out.println("Path To Command is : " + pathToCommand);
               System.out.println(commandSubStrings[1] + " is " + pathToCommand);
+              break;
             } else {
               System.out.println(input.substring(5) + ": not found");
             }
