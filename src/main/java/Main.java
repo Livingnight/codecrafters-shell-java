@@ -75,6 +75,7 @@ public class Main {
             for (String pathValue : separatedPathValues) {
 
               try {
+                // System.out.println(commandSubStrings[1]);
                 Path pathCandidate = Path.of(pathValue, commandSubStrings[1]);
 
                 if (Files.isRegularFile(pathCandidate) && Files.isExecutable(pathCandidate)) {
@@ -83,6 +84,7 @@ public class Main {
                   fileIsExecutable = true;
                   // System.out.println("Path Candidate: " + pathCandidate.toString());
                   pathToCommand = pathCandidate.toString();
+                  break;
                 }
 
               } catch (Exception e) {
@@ -92,7 +94,6 @@ public class Main {
             if (fileExists && fileIsExecutable) {
               // System.out.println("Path To Command is : " + pathToCommand);
               System.out.println(commandSubStrings[1] + " is " + pathToCommand);
-              break;
             } else {
               System.out.println(input.substring(5) + ": not found");
             }
@@ -100,7 +101,7 @@ public class Main {
         }
       } else {
 
-        System.out.println(commandSubStrings[0]);
+        // System.out.println(commandSubStrings[0]);
         System.out.println(commandSubStrings[0] + ": command not found");
       }
     }
