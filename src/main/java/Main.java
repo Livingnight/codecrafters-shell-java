@@ -125,9 +125,21 @@ public class Main {
             }
           }
         }
+      } else if (commandSubStrings[0]) {
+
       } else {
-        // INFO: first argument isn't a command [ type, exit, echo ] (for now). printing result
-        System.out.println(commandSubStrings[0] + ": command not found");
+
+        isExecutable(commandData, separatedPathValues, commandSubStrings[0]);
+
+        if (commandData.getFileIsExecutable()) {
+
+          ProcessBuilder process = new ProcessBuilder(commandSubStrings);
+
+        } else {
+
+          // INFO: first argument isn't a command [ type, exit, echo ] (for now). printing result
+          System.out.println(commandSubStrings[0] + ": command not found");
+        }
       }
     }
   }
