@@ -1,3 +1,4 @@
+import java.io.File;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
@@ -25,7 +26,16 @@ public class Main {
 
       // System.out.println(System.getenv("PATH"));
 
-      String[] separatedPathValues = System.getenv("PATH").split(":");
+      String pathSepartor = File.pathSeparator;
+
+      System.out.println(pathSepartor);
+
+      String[] separatedPathValues = System.getenv("PATH").split(pathSepartor);
+
+      for (String path : separatedPathValues) {
+        System.out.println(path);
+      }
+
       String[] commandSubStrings = input.split(" ");
 
       // testing for exit command
@@ -67,9 +77,8 @@ public class Main {
               try {
                 Path pathCandidate = Path.of(pathValue, commandSubStrings[1]);
 
-                if (Files.isRegularFile(pathCandidate) && Files.isExecutable(pathCandidate))
-                  ;
-                {
+                if (Files.isRegularFile(pathCandidate) && Files.isExecutable(pathCandidate)) {
+
                   fileExists = true;
                   fileIsExecutable = true;
                   // System.out.println("Path Candidate: " + pathCandidate.toString());
