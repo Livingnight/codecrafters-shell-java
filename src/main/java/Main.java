@@ -28,7 +28,7 @@ public class Main {
 
       String pathSepartor = File.pathSeparator;
 
-      System.out.println(pathSepartor);
+      // System.out.println(pathSepartor);
 
       String[] separatedPathValues = System.getenv("PATH").split(pathSepartor);
 
