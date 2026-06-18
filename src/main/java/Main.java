@@ -125,8 +125,6 @@ public class Main {
             }
           }
         }
-      } else if (commandSubStrings[0]) {
-
       } else {
 
         isExecutable(commandData, separatedPathValues, commandSubStrings[0]);
