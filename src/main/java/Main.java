@@ -32,9 +32,9 @@ public class Main {
 
       String[] separatedPathValues = System.getenv("PATH").split(pathSepartor);
 
-      for (String path : separatedPathValues) {
-        System.out.println(path);
-      }
+      // for (String path : separatedPathValues) {
+      //   System.out.println(path);
+      // }
 
       String[] commandSubStrings = input.split(" ");
 
