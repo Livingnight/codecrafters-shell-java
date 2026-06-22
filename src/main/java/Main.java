@@ -28,10 +28,10 @@ public class Main {
 
     get_builtins_for_terminal(commandData.getBuiltins());
 
-    for (final String command : commandData.getBuiltins()) {
-      System.out.println("Command: " + command);
-    }
-
+    // for (final String command : commandData.getBuiltins()) {
+    //   System.out.println("Command: " + command);
+    // }
+    //
     // commandData.setBuiltins(builtInsSet);
 
     // List<String> builtInsSet = typesMap.get("builtins");
@@ -107,25 +107,28 @@ public class Main {
                 commandData.getSecondArg() + " is " + commandData.getPathToCommand());
           } else {
             // INFO: command not executable or not found
-            System.out.println(commandData.getInput().substring(5) + ": not found");
+            StringBuilder sb = new StringBuilder();
+            returnArgsAfterCommand(commandSubStrings).forEach(arg -> sb.append(arg));
+            System.out.println(sb + ": not found");
           }
         }
       } else if (commandData.getBuiltins().contains(commandData.getFirstArg())) {
         isExecutable(commandData, separatedPathValues, commandData.getFirstArg());
         if (commandData.getFileIsExecutable()) {
-          System.out.println("command was a builtin and executable: " + commandData.getFirstArg());
+          // System.out.println("command was a builtin and executable: " +
+          // commandData.getFirstArg());
           runExecutableProgram(commandSubStrings, true);
         }
 
       } else if (!commandData.getBuiltins().contains(commandData.getFirstArg())) {
 
-        System.out.println("builtins set doesn't contain command. testing if executable");
+        // System.out.println("builtins set doesn't contain command. testing if executable");
         // System.out.println(System.getenv().toString().formatted());
 
         isExecutable(commandData, separatedPathValues, commandData.getFirstArg());
 
         if (commandData.getFileIsExecutable()) {
-          System.out.println("command is executable: " + commandData.getFirstArg());
+          // System.out.println("command is executable: " + commandData.getFirstArg());
           runExecutableProgram(commandSubStrings, false);
 
         } else {
@@ -143,7 +146,7 @@ public class Main {
 
   public static List<String> returnArgsAfterCommand(final List<String> commandList) {
     if (commandList.size() > 1) {
-      return commandList.subList(1, commandList.size() - 1);
+      return commandList.subList(1, commandList.size());
     }
     return commandList;
   }
@@ -174,15 +177,15 @@ public class Main {
       final List<String> commandsFromInput, final boolean isBuiltin)
       throws IOException, InterruptedException {
 
-    System.out.println("Made it into the command execution flow");
+    // System.out.println("Made it into the command execution flow");
 
-    int index = 0;
-    for (final String command : commandsFromInput) {
-      System.out.println(++index + ": " + command);
-    }
+    // int index = 0;
+    // for (final String command : commandsFromInput) {
+    //   System.out.println(++index + ": " + command);
+    // }
 
     try {
-      List<ProcessBuilder> builders;
+      ProcessBuilder builder;
       // INFO: switch case form. potential alternative to if statement
       // switch (commandOrBuiltin) {
       //   case "builtin":
@@ -196,18 +199,19 @@ public class Main {
       // }
       // ProcessBuilder proc_builder = new ProcessBuilder(commandsFromInput);
 
+      builder = new ProcessBuilder(commandsFromInput).inheritIO();
       if (isBuiltin) {
-        builders =
-            Arrays.asList(new ProcessBuilder("bash", "-c"), new ProcessBuilder(commandsFromInput));
+        StringBuilder sb = new StringBuilder();
+        commandsFromInput.forEach(arg -> sb.append(arg + " "));
+
+        builder = new ProcessBuilder("bash", "-c", sb.toString());
+        // builders =
+        //     Arrays.asList(new ProcessBuilder("bash", "-c"), new
+        // ProcessBuilder(commandsFromInput));
       }
+      final Process process = builder.start();
 
-      builders = Arrays.asList(new ProcessBuilder(commandsFromInput).inheritIO());
-
-      final List<Process> processes = ProcessBuilder.startPipeline(builders);
-
-      final Process last = processes.get(processes.size() - 1);
-
-      final List<String> output = readOutput(last.getInputStream());
+      final List<String> output = readOutput(process.getInputStream());
 
       // BufferedReader reader = process.inputReader();
       // List<String> lines = reader.readAllLines();
@@ -216,8 +220,8 @@ public class Main {
         System.out.println(line);
       }
 
-      System.out.println("Exit code: " + last.waitFor());
-      final int exit_code = last.waitFor();
+      // System.out.println("Exit code: " + last.waitFor());
+      final int exit_code = process.waitFor();
 
       if (exit_code != 0) {
         System.err.println("Process exited with code: " + exit_code);
@@ -237,9 +241,9 @@ public class Main {
       final List<String> output = readOutput(proc.getInputStream());
       output.forEach(item -> built_ins_from_bash.add(item));
 
-      for (final String line : built_ins_from_bash) {
-        System.out.println("Command: " + line);
-      }
+      // for (final String line : built_ins_from_bash) {
+      //   System.out.println("Command: " + line);
+      // }
 
       // INFO: alternative way to get output. iterates through the raw bufferread info line by line
       // and adds each line to the list of builtins.
