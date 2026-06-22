@@ -204,23 +204,23 @@ public class Main {
             break;
         }
 
-        builder.inheritIO();
+        // builder.inheritIO();
 
         final Process process = builder.start();
 
-        System.out.println("Starting Directory: " + startingDir.toString().trim());
+        // System.out.println("Starting Directory: " + startingDir.toString().trim());
         // System.out.println("Builder equals: " + builder.toString());
         //
         // System.out.println("Process equals: " + process.info().toString());
 
         // final List<String> output = readOutput(process.getInputStream());
 
-        // BufferedReader reader = process.inputReader();
-        // List<String> lines = reader.readAllLines();
+        BufferedReader reader = process.inputReader();
+        List<String> lines = reader.readAllLines();
 
-        // for (final String line : output) {
-        //   System.out.println(line);
-        // }
+        for (final String line : lines) {
+          System.out.println(line);
+        }
 
         final int exit_code = process.waitFor();
         if (exit_code != 0) {
