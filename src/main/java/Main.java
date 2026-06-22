@@ -186,45 +186,35 @@ public class Main {
         commandsFromInput.forEach(arg -> sb.append(arg + " "));
         String shellCommand = sb.toString().trim();
 
-        File startingDir = new File(System.getProperty("user.dir"));
+        // File startingDir = new File(System.getProperty("user.dir"));
         // String dir = startingDir.toString();
         // System.out.println("Starting dir: " + dir);
+        if (commandsFromInput.getFirst().equals("pwd")) {
+          System.out.println(System.getProperty("user.dir"));
+        } else if (commandsFromInput.getFirst().equals("cd")) {
+          System.out.println(System.getProperty("user.dir"));
+        } else {
+          builder = new ProcessBuilder(shellCommand);
+          final Process process = builder.start();
 
-        switch (commandsFromInput.get(0)) {
-          case "pwd":
-            builder = new ProcessBuilder("bash", "-c", shellCommand).directory(startingDir);
-            break;
+          // System.out.println("Starting Directory: " + startingDir.toString().trim());
+          // System.out.println("Builder equals: " + builder.toString());
+          //
+          // System.out.println("Process equals: " + process.info().toString());
 
-          case "cd":
-            builder = new ProcessBuilder("bash", "-c", shellCommand);
-            break;
+          // final List<String> output = readOutput(process.getInputStream());
 
-          default:
-            builder = new ProcessBuilder("bash", "-c", shellCommand);
-            break;
-        }
+          BufferedReader reader = process.inputReader();
+          List<String> lines = reader.readAllLines();
 
-        // builder.inheritIO();
+          for (final String line : lines) {
+            System.out.println(line);
+          }
 
-        final Process process = builder.start();
-
-        // System.out.println("Starting Directory: " + startingDir.toString().trim());
-        // System.out.println("Builder equals: " + builder.toString());
-        //
-        // System.out.println("Process equals: " + process.info().toString());
-
-        // final List<String> output = readOutput(process.getInputStream());
-
-        BufferedReader reader = process.inputReader();
-        List<String> lines = reader.readAllLines();
-
-        for (final String line : lines) {
-          System.out.println(line);
-        }
-
-        final int exit_code = process.waitFor();
-        if (exit_code != 0) {
-          System.err.println("Process exited with code: " + exit_code);
+          final int exit_code = process.waitFor();
+          if (exit_code != 0) {
+            System.err.println("Process exited with code: " + exit_code);
+          }
         }
 
       } catch (Exception e) {
