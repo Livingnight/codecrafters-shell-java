@@ -1,167 +1,270 @@
+import java.io.BufferedReader;
 import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.HashMap;
+import java.util.Arrays;
 import java.util.List;
-import java.util.Map;
 import java.util.Scanner;
+import java.util.Set;
 
 public class Main {
 
-  public static class CommandMetadata {
-    private boolean fileExists;
-    private boolean fileIsExecutable;
-    private String input;
-    private String pathToCommand;
-
-    CommandMetadata() {}
-
-    CommandMetadata(String input, String pathToCommand) {
-      this.fileExists = false;
-      this.fileIsExecutable = false;
-      this.input = input;
-      this.pathToCommand = pathToCommand;
-    }
-
-    public boolean getFileExists() {
-      return this.fileExists;
-    }
-
-    public void setFileExists(boolean exists) {
-      this.fileExists = exists;
-    }
-
-    public boolean getFileIsExecutable() {
-      return this.fileIsExecutable;
-    }
-
-    public void setFileIsExecutable(boolean executable) {
-      this.fileIsExecutable = executable;
-    }
-
-    public String getInput() {
-      return this.input;
-    }
-
-    public void setInput(String inputFromUser) {
-      this.input = inputFromUser;
-    }
-
-    public String getPathToCommand() {
-      return this.pathToCommand;
-    }
-
-    public void setPathToCommand(String path) {
-      this.pathToCommand = path;
-    }
-  }
-
-  public static void main(String[] args) throws Exception {
+  public static void main(final String[] args) throws Exception {
 
     Boolean running = true;
 
-    Scanner scanner = new Scanner(System.in);
+    final Scanner scanner = new Scanner(System.in);
 
-    CommandMetadata commandData = new CommandMetadata();
+    final CommandMetaData commandData = new CommandMetaData();
 
-    List<String> builtinsList = List.of("exit", "echo", "type");
+    // Map<String, List<String>> typesMap = new HashMap<>();
+    //
+    // typesMap.computeIfAbsent("builtins", k -> new ArrayList<>()).add("type");
+    // typesMap.computeIfAbsent("builtins", k -> new ArrayList<>()).add("type");
+    // typesMap.computeIfAbsent("builtins", k -> new ArrayList<>()).add("echo");
 
-    Map<String, List<String>> typesMap = new HashMap();
-    typesMap.put("builtins", builtinsList);
+    get_builtins_for_terminal(commandData.getBuiltins());
 
-    String pathSepartor = File.pathSeparator;
+    for (final String command : commandData.getBuiltins()) {
+      System.out.println("Command: " + command);
+    }
 
-    String[] separatedPathValues = System.getenv("PATH").split(pathSepartor);
+    // commandData.setBuiltins(builtInsSet);
+
+    // List<String> builtInsSet = typesMap.get("builtins");
+
+    final String pathSepartor = File.pathSeparator;
+
+    final String[] separatedPathValues = System.getenv("PATH").split(pathSepartor);
+
+    // INFO: List version instead of array version
+    // List<String> list_of_path_values = List.of(System.getenv("PATH").split(pathSepartor));
 
     while (running) {
 
       System.out.print("$ ");
 
-      String input = scanner.nextLine();
-      commandData.setInput(input);
+      // resetting input from user at start of each loop
+      commandData.setInput(scanner.nextLine());
+
+      // resetting file exists boolean to false at start of each loop
       commandData.setFileExists(false);
+
+      // resetting file is executable boolean to false at start of each loop
       commandData.setFileIsExecutable(false);
 
-      String[] commandSubStrings = commandData.getInput().split(" ");
+      final List<String> commandSubStrings = Arrays.asList(commandData.getInput().split(" "));
+
+      if (commandSubStrings.size() > 1) {
+        commandData.setFirstArg(returnArgAtIndex(0, commandSubStrings));
+        commandData.setSecondArg(returnArgAtIndex(1, commandSubStrings));
+        commandData.setArgsAfterCommand(returnArgsAfterCommand(commandSubStrings));
+      }
+
+      commandData.setFirstArg(returnArgAtIndex(0, commandSubStrings));
+
       // testing for exit command
-      if (input.equals("exit")) {
+      if (commandData.getInput().equals("exit")) {
 
         // changing running state to false if exit command given
+        scanner.close();
         running = false;
 
         // testing to for echo command
-      } else if (input.startsWith("echo ")) {
+      } else if (commandData.getInput().startsWith("echo ")) {
 
         // printing out everything following the echo command if input starts with echo
-        System.out.println(input.substring(5));
+        StringBuilder stringBuilder = new StringBuilder();
+        returnArgsAfterCommand(commandSubStrings).forEach(arg -> stringBuilder.append(arg));
+        stringBuilder.append("\n");
 
         // testing if input string starts with 'type'
-      } else if (input.startsWith("type ")) {
-        if (typesMap.containsKey("builtins")) {
+      } else if (commandData.getFirstArg().equals("type")) {
+        if (commandData.getBuiltins().contains(commandData.getSecondArg())) {
 
-          List<String> builtInsList = typesMap.get("builtins");
+          // System.out.println("I made it to the builtins! Weeeeeeeeeeeeeeeeeeee!");
+          String builtinStatement = commandData.getSecondArg();
+          returnArgsAfterCommand(commandSubStrings)
+              .forEach(arg -> builtinStatement.concat(arg + " "));
+          System.out.println(builtinStatement + " is a builtin command");
 
-          if (builtInsList.contains(commandSubStrings[1])) {
+        } else {
 
-            // System.out.println("I made it to the builtins! Weeeeeeeeeeeeeeeeeeee!");
-            System.out.println(input.substring(5) + " is a shell builtin");
+          // System.out.println("command sub string: " + commandSubStrings[1]);
+          // System.out.println("path candidate: " + pathCandidate);
 
+          // System.out.println("file exists: " + fileExists);
+          // System.out.println("file is executable: " + fileExists);
+
+          isExecutable(commandData, separatedPathValues, commandData.getSecondArg());
+
+          if (commandData.getFileExists() && commandData.getFileIsExecutable()) {
+            // INFO: command was found and is executeable
+            System.out.println(
+                commandData.getSecondArg() + " is " + commandData.getPathToCommand());
           } else {
-
-            // System.out.println("command sub string: " + commandSubStrings[1]);
-            // System.out.println("path candidate: " + pathCandidate);
-
-            // System.out.println("file exists: " + fileExists);
-            // System.out.println("file is executable: " + fileExists);
-
-            isExecutable(commandData, separatedPathValues, commandSubStrings[1]);
-
-            if (commandData.getFileExists() && commandData.getFileIsExecutable()) {
-              // INFO: command was found and is executeable
-              System.out.println(commandSubStrings[1] + " is " + commandData.getPathToCommand());
-            } else {
-              // INFO: command not executable or not found
-              System.out.println(input.substring(5) + ": not found");
-            }
+            // INFO: command not executable or not found
+            System.out.println(commandData.getInput().substring(5) + ": not found");
           }
         }
-      } else {
+      } else if (commandData.getBuiltins().contains(commandData.getFirstArg())) {
+        isExecutable(commandData, separatedPathValues, commandData.getFirstArg());
+        if (commandData.getFileIsExecutable()) {
+          System.out.println("command was a builtin and executable: " + commandData.getFirstArg());
+          runExecutableProgram(commandSubStrings, true);
+        }
 
-        isExecutable(commandData, separatedPathValues, commandSubStrings[0]);
+      } else if (!commandData.getBuiltins().contains(commandData.getFirstArg())) {
+
+        System.out.println("builtins set doesn't contain command. testing if executable");
+        // System.out.println(System.getenv().toString().formatted());
+
+        isExecutable(commandData, separatedPathValues, commandData.getFirstArg());
 
         if (commandData.getFileIsExecutable()) {
-
-          ProcessBuilder process = new ProcessBuilder(commandSubStrings);
+          System.out.println("command is executable: " + commandData.getFirstArg());
+          runExecutableProgram(commandSubStrings, false);
 
         } else {
 
           // INFO: first argument isn't a command [ type, exit, echo ] (for now). printing result
-          System.out.println(commandSubStrings[0] + ": command not found");
+          System.out.println(commandData.getFirstArg() + ": command not found");
         }
       }
     }
   }
 
+  public static String returnArgAtIndex(final int index, final List<String> commandList) {
+    return commandList.get(index);
+  }
+
+  public static List<String> returnArgsAfterCommand(final List<String> commandList) {
+    if (commandList.size() > 1) {
+      return commandList.subList(1, commandList.size() - 1);
+    }
+    return commandList;
+  }
+
   // method for testing whether file is executeable
   private static void isExecutable(
-      CommandMetadata commandInfo, String[] pathValues, String commandString) {
-    for (String pathValue : pathValues) {
+      final CommandMetaData commandInfo, final String[] pathValues, final String commandString)
+      throws IOException {
+    for (final String pathValue : pathValues) {
 
       try {
-        // System.out.println(commandSubStrings[1]);
-        Path pathCandidate = Path.of(pathValue, commandString);
+        final Path pathCandidate = Path.of(pathValue, commandString);
 
         if (Files.isRegularFile(pathCandidate) && Files.isExecutable(pathCandidate)) {
 
           commandInfo.setFileExists(true);
           commandInfo.setFileIsExecutable(true);
-          // System.out.println("Path Candidate: " + pathCandidate.toString());
           commandInfo.setPathToCommand(pathCandidate.toString());
           break;
         }
-      } catch (Exception e) {
-        // TODO: handle exception
+      } catch (final Exception e) {
+        System.out.println("IoException thrown: " + e.getMessage());
       }
+    }
+  }
+
+  private static void runExecutableProgram(
+      final List<String> commandsFromInput, final boolean isBuiltin)
+      throws IOException, InterruptedException {
+
+    System.out.println("Made it into the command execution flow");
+
+    int index = 0;
+    for (final String command : commandsFromInput) {
+      System.out.println(++index + ": " + command);
+    }
+
+    try {
+      List<ProcessBuilder> builders;
+      // INFO: switch case form. potential alternative to if statement
+      // switch (commandOrBuiltin) {
+      //   case "builtin":
+      //     builders =
+      //         Arrays.asList(
+      //             new ProcessBuilder("bash", "-c"), new ProcessBuilder(commandsFromInput));
+      //     break;
+      //   default:
+      //     builders = Arrays.asList(new ProcessBuilder(commandsFromInput));
+      //     break;
+      // }
+      // ProcessBuilder proc_builder = new ProcessBuilder(commandsFromInput);
+
+      if (isBuiltin) {
+        builders =
+            Arrays.asList(new ProcessBuilder("bash", "-c"), new ProcessBuilder(commandsFromInput));
+      }
+
+      builders = Arrays.asList(new ProcessBuilder(commandsFromInput).inheritIO());
+
+      final List<Process> processes = ProcessBuilder.startPipeline(builders);
+
+      final Process last = processes.get(processes.size() - 1);
+
+      final List<String> output = readOutput(last.getInputStream());
+
+      // BufferedReader reader = process.inputReader();
+      // List<String> lines = reader.readAllLines();
+
+      for (final String line : output) {
+        System.out.println(line);
+      }
+
+      System.out.println("Exit code: " + last.waitFor());
+      final int exit_code = last.waitFor();
+
+      if (exit_code != 0) {
+        System.err.println("Process exited with code: " + exit_code);
+      }
+
+    } catch (final Exception e) {
+      System.out.println("Process could not be run: " + e.getMessage());
+    }
+  }
+
+  private static Set<String> get_builtins_for_terminal(final Set<String> built_ins_from_bash) {
+
+    try {
+
+      final ProcessBuilder proc_builder = new ProcessBuilder("bash", "-c", "compgen -b");
+      final Process proc = proc_builder.start();
+      final List<String> output = readOutput(proc.getInputStream());
+      output.forEach(item -> built_ins_from_bash.add(item));
+
+      for (final String line : built_ins_from_bash) {
+        System.out.println("Command: " + line);
+      }
+
+      // INFO: alternative way to get output. iterates through the raw bufferread info line by line
+      // and adds each line to the list of builtins.
+      // BufferedReader reader = new BufferedReader(new InputStreamReader(proc.getInputStream()));
+      // String line;
+      // while ((line = reader.readLine()) != null) {
+      //   built_ins_from_bash.add(line.trim());
+      // }
+
+      final int exit_code = proc.waitFor();
+      if (exit_code != 0) {
+        System.err.println("Bash Exited with error code: " + exit_code);
+      }
+
+      return built_ins_from_bash;
+
+    } catch (final Exception e) {
+      System.err.println("Could not fetch host builtins: " + e.getMessage());
+      return built_ins_from_bash;
+    }
+  }
+
+  private static List<String> readOutput(final InputStream inputStream) throws IOException {
+    try (BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream))) {
+      return reader.lines().toList();
     }
   }
 }
