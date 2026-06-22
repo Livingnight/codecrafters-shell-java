@@ -38,12 +38,12 @@ public class Main {
 
     final String pathSepartor = File.pathSeparator;
 
-    final String[] separatedPathValues = System.getenv("PATH").split(pathSepartor);
-
     // INFO: List version instead of array version
     // List<String> list_of_path_values = List.of(System.getenv("PATH").split(pathSepartor));
 
     while (running) {
+
+      final String[] separatedPathValues = System.getenv("PATH").split(pathSepartor);
 
       System.out.print("$ ");
 
@@ -190,7 +190,8 @@ public class Main {
         // System.out.println("Starting Directory: " + System.getProperty("user.dir"));
         // System.out.println(shellCommand);
         File startingDir = new File(System.getProperty("user.dir"));
-        // System.out.println(startingDir.toString());
+        String dir = startingDir.toString();
+        System.out.println("Starting dir: " + dir);
 
         switch (commandsFromInput.get(0)) {
           case "pwd":
