@@ -78,7 +78,7 @@ public class Main {
 
         // printing out everything following the echo command if input starts with echo
         StringBuilder stringBuilder = new StringBuilder();
-        returnArgsAfterCommand(commandSubStrings).forEach(arg -> stringBuilder.append(arg));
+        returnArgsAfterCommand(commandSubStrings).forEach(arg -> stringBuilder.append(arg + " "));
         stringBuilder.append("\n");
 
         System.out.println(stringBuilder);
