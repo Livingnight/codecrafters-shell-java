@@ -187,20 +187,20 @@ public class Main {
         String shellCommand = sb.toString().trim();
 
         File startingDir = new File(System.getProperty("user.dir"));
-        String dir = startingDir.toString();
-        System.out.println("Starting dir: " + dir);
+        // String dir = startingDir.toString();
+        // System.out.println("Starting dir: " + dir);
 
         switch (commandsFromInput.get(0)) {
           case "pwd":
-            builder = new ProcessBuilder(shellCommand).directory(startingDir);
+            builder = new ProcessBuilder("bash", "-c", "pwd").directory(startingDir);
             break;
 
           case "cd":
-            builder = new ProcessBuilder(shellCommand);
+            builder = new ProcessBuilder("bash", "-c", shellCommand);
             break;
 
           default:
-            builder = new ProcessBuilder("/bin/bash", "-c", shellCommand);
+            builder = new ProcessBuilder("bash", "-c", shellCommand);
             break;
         }
 
@@ -208,6 +208,7 @@ public class Main {
 
         final Process process = builder.start();
 
+        System.out.println("Starting Directory: " + startingDir.toString().trim());
         // System.out.println("Builder equals: " + builder.toString());
         //
         // System.out.println("Process equals: " + process.info().toString());
@@ -220,6 +221,7 @@ public class Main {
         // for (final String line : output) {
         //   System.out.println(line);
         // }
+
         final int exit_code = process.waitFor();
         if (exit_code != 0) {
           System.err.println("Process exited with code: " + exit_code);
