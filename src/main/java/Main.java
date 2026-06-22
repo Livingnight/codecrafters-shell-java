@@ -187,13 +187,14 @@ public class Main {
         commandsFromInput.forEach(arg -> sb.append(arg + " "));
         String shellCommand = sb.toString().trim();
 
-        System.out.println(shellCommand);
+        // System.out.println("Starting Directory: " + System.getProperty("user.dir"));
+        // System.out.println(shellCommand);
+        File startingDir = new File(System.getProperty("user.dir"));
+        // System.out.println(startingDir.toString());
 
         switch (commandsFromInput.get(0)) {
           case "pwd":
-            builder =
-                new ProcessBuilder("/bin/bash", "-c", shellCommand)
-                    .directory(new File(System.getProperty("user.dir")));
+            builder = new ProcessBuilder("/bin/bash", "-c", shellCommand).directory(startingDir);
             break;
 
           case "cd":
@@ -239,32 +240,11 @@ public class Main {
         System.out.println("Process threw exception: " + e.getMessage());
       }
     }
-
-    try {
-
-      // INFO: switch case form. potential alternative to if statement
-      // switch (commandOrBuiltin) {
-      //   case "builtin":
-      //     builders =
-      //         Arrays.asList(
-      //             new ProcessBuilder("bash", "-c"), new ProcessBuilder(commandsFromInput));
-      //     break;
-      //   default:
-      //     builders = Arrays.asList(new ProcessBuilder(commandsFromInput));
-      //     break;
-      // }
-      // ProcessBuilder proc_builder = new ProcessBuilder(commandsFromInput);
-
-      if (isBuiltin) {
-
-      } else {
-
-      }
-
-    } catch (final Exception e) {
-      System.out.println("Process could not be run: " + e.getMessage());
-    }
   }
+
+  // catch( Exception e) {
+  //     System.out.println("Process could not be run: " + e.getMessage());
+  // }
 
   private static Set<String> get_builtins_for_terminal(final Set<String> built_ins_from_bash) {
 
