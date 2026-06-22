@@ -206,9 +206,6 @@ public class Main {
             break;
         }
 
-        // builders =
-        //     Arrays.asList(new ProcessBuilder("bash", "-c"), new
-        // ProcessBuilder(commandsFromInput));
         final Process process = builder.start();
 
         final List<String> output = readOutput(process.getInputStream());
