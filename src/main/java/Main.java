@@ -192,7 +192,7 @@ public class Main {
 
         switch (commandsFromInput.get(0)) {
           case "pwd":
-            builder = new ProcessBuilder("bash", "-c", "pwd").directory(startingDir);
+            builder = new ProcessBuilder("bash", "-c", shellCommand).directory(startingDir);
             break;
 
           case "cd":
