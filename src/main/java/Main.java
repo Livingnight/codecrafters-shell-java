@@ -275,9 +275,9 @@ public class Main {
       final List<String> output = readOutput(proc.getInputStream());
       output.forEach(item -> built_ins_from_bash.add(item));
 
-      for (final String line : built_ins_from_bash) {
-        System.out.println("Command: " + line);
-      }
+      // for (final String line : built_ins_from_bash) {
+      //   System.out.println("Command: " + line);
+      // }
 
       // INFO: alternative way to get output. iterates through the raw bufferread info line by line
       // and adds each line to the list of builtins.
