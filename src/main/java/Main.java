@@ -79,7 +79,6 @@ public class Main {
         // printing out everything following the echo command if input starts with echo
         StringBuilder stringBuilder = new StringBuilder();
         returnArgsAfterCommand(commandSubStrings).forEach(arg -> stringBuilder.append(arg + " "));
-        // stringBuilder.append("\n");
 
         System.out.println(stringBuilder);
 
@@ -187,19 +186,17 @@ public class Main {
         commandsFromInput.forEach(arg -> sb.append(arg + " "));
         String shellCommand = sb.toString().trim();
 
-        // System.out.println("Starting Directory: " + System.getProperty("user.dir"));
-        // System.out.println(shellCommand);
         File startingDir = new File(System.getProperty("user.dir"));
         String dir = startingDir.toString();
         System.out.println("Starting dir: " + dir);
 
         switch (commandsFromInput.get(0)) {
           case "pwd":
-            builder = new ProcessBuilder("/bin/bash", "-c", shellCommand).directory(startingDir);
+            builder = new ProcessBuilder(shellCommand).directory(startingDir);
             break;
 
           case "cd":
-            builder = new ProcessBuilder("/bin/bash", "-c", shellCommand);
+            builder = new ProcessBuilder(shellCommand);
             break;
 
           default:
