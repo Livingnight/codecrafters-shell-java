@@ -89,7 +89,7 @@ public class Main {
           String builtinStatement = commandData.getSecondArg();
           returnArgsAfterCommand(commandSubStrings)
               .forEach(arg -> builtinStatement.concat(arg + " "));
-          System.out.println(builtinStatement + " is a builtin command");
+          System.out.println(builtinStatement + " is a shell builtin");
 
         } else {
 
@@ -204,7 +204,7 @@ public class Main {
         StringBuilder sb = new StringBuilder();
         commandsFromInput.forEach(arg -> sb.append(arg + " "));
 
-        builder = new ProcessBuilder("bash", "-c", sb.toString());
+        builder = new ProcessBuilder("bash", "-c", sb.toString().trim());
         // builders =
         //     Arrays.asList(new ProcessBuilder("bash", "-c"), new
         // ProcessBuilder(commandsFromInput));
