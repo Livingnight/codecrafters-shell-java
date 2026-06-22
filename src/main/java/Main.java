@@ -81,6 +81,8 @@ public class Main {
         returnArgsAfterCommand(commandSubStrings).forEach(arg -> stringBuilder.append(arg));
         stringBuilder.append("\n");
 
+        System.out.println(stringBuilder);
+
         // testing if input string starts with 'type'
       } else if (commandData.getFirstArg().equals("type")) {
         if (commandData.getBuiltins().contains(commandData.getSecondArg())) {
