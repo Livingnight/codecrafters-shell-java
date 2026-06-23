@@ -5,9 +5,11 @@ import java.util.Set;
 
 public class CommandMetaData {
 
+  private String pathSeparator;
+  private List<String> pathValues;
+  private List<String> commandSubStrings;
   private boolean fileExists;
   private boolean fileIsExecutable;
-  private String input;
   private String pathToCommand;
   private Set<String> builtins;
   private String firstArg;
@@ -15,51 +17,51 @@ public class CommandMetaData {
   private List<String> argsAfterCommand;
 
   public CommandMetaData() {
+    this.pathValues = new ArrayList<>();
     this.fileExists = false;
     this.fileIsExecutable = false;
     this.builtins = new HashSet<>();
     this.argsAfterCommand = new ArrayList<String>();
   }
 
-  public CommandMetaData(String input, String pathToCommand) {
-    this.fileExists = false;
-    this.fileIsExecutable = false;
-    this.input = input;
-    this.pathToCommand = pathToCommand;
-    this.builtins = new HashSet<String>();
-    this.argsAfterCommand = new ArrayList<>();
+  public String getPathSeparator() {
+    return pathSeparator;
   }
 
-  public boolean getFileExists() {
-    return this.fileExists;
+  public void setPathSeparator(String pathSeparator) {
+    this.pathSeparator = pathSeparator;
   }
 
-  public void setFileExists(boolean exists) {
-    this.fileExists = exists;
+  public List<String> getPathValues() {
+    return pathValues;
   }
 
-  public boolean getFileIsExecutable() {
-    return this.fileIsExecutable;
+  public void setPathValues(List<String> pathValues) {
+    this.pathValues = pathValues;
   }
 
-  public void setFileIsExecutable(boolean executable) {
-    this.fileIsExecutable = executable;
+  public boolean isFileExists() {
+    return fileExists;
   }
 
-  public String getInput() {
-    return this.input;
+  public void setFileExists(boolean fileExists) {
+    this.fileExists = fileExists;
   }
 
-  public void setInput(String inputFromUser) {
-    this.input = inputFromUser;
+  public boolean isFileIsExecutable() {
+    return fileIsExecutable;
+  }
+
+  public void setFileIsExecutable(boolean fileIsExecutable) {
+    this.fileIsExecutable = fileIsExecutable;
   }
 
   public String getPathToCommand() {
-    return this.pathToCommand;
+    return pathToCommand;
   }
 
-  public void setPathToCommand(String path) {
-    this.pathToCommand = path;
+  public void setPathToCommand(String pathToCommand) {
+    this.pathToCommand = pathToCommand;
   }
 
   public Set<String> getBuiltins() {
@@ -92,5 +94,13 @@ public class CommandMetaData {
 
   public void setArgsAfterCommand(List<String> argsAfterCommand) {
     this.argsAfterCommand = argsAfterCommand;
+  }
+
+  public List<String> getCommandSubStrings() {
+    return commandSubStrings;
+  }
+
+  public void setCommandSubStrings(List<String> commandSubStrings) {
+    this.commandSubStrings = commandSubStrings;
   }
 }
