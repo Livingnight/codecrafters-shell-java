@@ -62,26 +62,26 @@ public class Main {
         commandData.setArgsAfterCommand(returnArgsAfterCommand(commandData.getCommandSubStrings()));
       }
 
-      // INFO: setting or resetting the first arg
+      // INFO: setting or resetting the first arg if only one arg command
       commandData.setFirstArg(returnArgAtIndex(0, commandData.getCommandSubStrings()));
 
       // INFO: resetting file exists boolean to false at start of each loop
       commandData.setFileExists(false);
 
-      // resetting file is executable boolean to false at start of each loop
+      // INFO: resetting file is executable boolean to false at start of each loop
       commandData.setFileIsExecutable(false);
 
-      // testing for exit command
+      // INFO: testing for exit command
       if (commandData.getFirstArg().equals("exit")) {
 
-        // changing running state to false if exit command given
+        // INFO: changing running state to false if exit command given
         scanner.close();
         running = false;
 
-        // testing to for echo command
+        // INFO: testing to for echo command
       } else if (commandData.getFirstArg().equalsIgnoreCase("echo")) {
 
-        // printing out everything following the echo command if input starts with echo
+        // INFO: printing out everything following the echo command if input starts with echo
         StringBuilder stringBuilder = new StringBuilder();
         returnArgsAfterCommand(commandData.getCommandSubStrings())
             .forEach(arg -> stringBuilder.append(arg + " "));
