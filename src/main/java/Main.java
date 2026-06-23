@@ -130,10 +130,7 @@ public class Main {
           runExecutableProgram(commandData.getCommandSubStrings(), true);
         } else if (commandData.getFirstArg().equals("cd")) {
           runExecutableProgram(commandData.getCommandSubStrings(), true);
-        } else {
-          System.out.println(commandData.getFirstArg() + ": command not found");
         }
-
       } else if (!commandData.getBuiltins().contains(commandData.getFirstArg())) {
 
         // System.out.println("builtins set doesn't contain command. testing if executable");
@@ -144,11 +141,11 @@ public class Main {
         if (commandData.isFileIsExecutable()) {
           // System.out.println("command is executable: " + commandData.getFirstArg());
           runExecutableProgram(commandData.getCommandSubStrings(), false);
-        }
-      } else {
+        } else {
 
-        // INFO: first argument isn't a command [ type, exit, echo ] (for now). printing result
-        System.out.println(commandData.getFirstArg() + ": command not found");
+          // INFO: first argument isn't a command [ type, exit, echo ] (for now). printing result
+          System.out.println(commandData.getFirstArg() + ": command not found");
+        }
       }
     }
   }
