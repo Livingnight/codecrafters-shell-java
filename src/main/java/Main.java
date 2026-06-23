@@ -130,6 +130,8 @@ public class Main {
           runExecutableProgram(commandData.getCommandSubStrings(), true);
         } else if (commandData.getFirstArg().equals("cd")) {
           runExecutableProgram(commandData.getCommandSubStrings(), true);
+        } else {
+          System.out.println(commandData.getFirstArg() + ": command not found");
         }
 
       } else if (!commandData.getBuiltins().contains(commandData.getFirstArg())) {
