@@ -50,16 +50,15 @@ public class MainAlternative {
   }
 
   private static void determineChangeDirectory(List<String> argList) {
-    String currentDirectory = System.getProperty("user.dir");
+    // String currentDirectory = System.getProperty("user.dir");
     Path updatedWorkingDirectory = Path.of(argList.get(0));
-    // if (fs.provider)
 
-    Path updatePwdCandidate = Path.of(currentDirectory);
     boolean dirCheck = Files.isDirectory(updatedWorkingDirectory);
     if (dirCheck) {
+
       System.setProperty("user.dir", argList.get(0));
     } else {
-      System.out.println("cd " + updatedWorkingDirectory + ": No such file or directory");
+      System.out.println("cd: " + updatedWorkingDirectory + ": No such file or directory");
     }
   }
 
