@@ -38,6 +38,9 @@ public class Main {
 
     commandData.setPathSeparator(File.pathSeparator);
 
+    commandData.setPathValues(
+        Arrays.asList(System.getenv("PATH").split(commandData.getPathSeparator())));
+
     // INFO: List version instead of array version
     // List<String> list_of_path_values = List.of(System.getenv("PATH").split(pathSepartor));
 
@@ -45,13 +48,11 @@ public class Main {
 
       System.out.print("$ ");
 
-      // resetting input from user at start of each loop
+      // INFO: resetting input from user at start of each loop
       String userCommand = scanner.nextLine();
 
+      // INFO: resetting substrings from user command input
       commandData.setCommandSubStrings(Arrays.asList(userCommand.split(" ")));
-
-      commandData.setPathValues(
-          Arrays.asList(System.getenv("PATH").split(commandData.getPathSeparator())));
 
       if (commandData.getCommandSubStrings().size() > 1) {
         // INFO: setting or ressetting the first arg
