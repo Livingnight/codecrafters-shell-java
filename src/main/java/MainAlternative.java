@@ -66,7 +66,6 @@ public class MainAlternative {
 
     if (pathPartsOfUpdate.getFirst().equals("~")) {
       finalWorkingPath = finalWorkingPath.resolve(System.getenv("HOME"));
-      System.out.println("HOME: " + System.getenv("HOME"));
     }
 
     if (!pathPartsOfUpdate.getFirst().equals("")) {
