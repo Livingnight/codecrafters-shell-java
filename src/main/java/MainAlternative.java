@@ -50,15 +50,47 @@ public class MainAlternative {
   }
 
   private static void determineChangeDirectory(List<String> argList) {
-    // String currentDirectory = System.getProperty("user.dir");
-    Path updatedWorkingDirectory = Path.of(argList.get(0));
 
-    boolean dirCheck = Files.isDirectory(updatedWorkingDirectory);
+    String currentDirectory = System.getProperty("user.dir");
+
+    String pathSeparator = System.getProperty("file.separator");
+
+    Path updatedPathCanidate = Path.of(argList.get(0));
+
+    boolean dirCheck = Files.isDirectory(updatedPathCanidate);
     if (dirCheck) {
 
-      System.setProperty("user.dir", argList.get(0));
+      List<String> pathPartsOfUpdate =
+          Arrays.stream(argList.get(0).split(pathSeparator))
+              // .filter(isEmpty -> !isEmpty.isEmpty())
+              .toList();
+
+      Path currentlyNormalizingPath = Path.of(currentDirectory);
+      Path finalWorkingPath = Path.of("");
+
+      if (!pathPartsOfUpdate.getFirst().equals("")) {
+        // INFO: Path is relative because the path candidate didn't start with a '/'
+
+        for (String part : pathPartsOfUpdate) {
+          if (part.equals("..")) {
+            finalWorkingPath = finalWorkingPath.resolve(currentlyNormalizingPath.getParent());
+            currentlyNormalizingPath = finalWorkingPath;
+          }
+          if (part.equals(".")) {
+            finalWorkingPath = currentlyNormalizingPath.resolve(part).normalize();
+            System.out.println(finalWorkingPath);
+          }
+        }
+        System.setProperty("user.dir", finalWorkingPath.toAbsolutePath().toString());
+
+      } else {
+
+        // INFO: Path is absolute because the path candidate started with a '/'
+        System.setProperty("user.dir", finalWorkingPath.toAbsolutePath().toString());
+      }
+
     } else {
-      System.out.println("cd: " + updatedWorkingDirectory + ": No such file or directory");
+      System.out.println("cd: " + updatedPathCanidate + ": No such file or directory");
     }
   }
 
