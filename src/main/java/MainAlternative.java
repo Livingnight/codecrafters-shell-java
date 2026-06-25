@@ -64,40 +64,22 @@ public class MainAlternative {
 
     Path finalWorkingPath = Path.of(currentDirectory);
 
-    System.out.println(
-        "Exists? "
-            + Files.isDirectory(
-                Path.of(currentDirectory).resolve(updatedPathCandidate).toAbsolutePath()));
-
     if (!pathPartsOfUpdate.getFirst().equals("")) {
       // INFO: Path is relative because the path candidate didn't start with a '/'
 
       for (String part : pathPartsOfUpdate) {
         if (part.equals("..")) {
-          // finalWorkingPath = finalWorkingPath.resolve(currentlyNormalizingPath.getParent());
           finalWorkingPath = finalWorkingPath.resolve(finalWorkingPath.getParent());
-          // currentlyNormalizingPath = finalWorkingPath;
-          System.out.println(".. : " + finalWorkingPath);
         } else if (part.equals(".")) {
-          // finalWorkingPath = currentlyNormalizingPath.resolve(part).normalize();
           finalWorkingPath = finalWorkingPath.resolve(part).normalize();
-          System.out.println(". : " + finalWorkingPath);
         } else {
           finalWorkingPath = finalWorkingPath.resolve(part).normalize();
-          // finalWorkingPath = currentlyNormalizingPath.resolve(part).normalize();
-          System.out.println("text: " + finalWorkingPath);
         }
       }
-      System.out.println("Final working path: " + finalWorkingPath.toAbsolutePath().toString());
-      System.setProperty("user.dir", finalWorkingPath.toAbsolutePath().toString());
-
     } else {
-
-      // INFO: Path is absolute because the path candidate started with a '/'
-      System.setProperty("user.dir", finalWorkingPath.toAbsolutePath().toString());
-      System.out.println("pwd: " + System.getProperty("user.dir"));
+      finalWorkingPath = finalWorkingPath.resolve(updatedPathCandidate).toAbsolutePath();
+      // System.out.println("final working path: " + finalWorkingPath);
     }
-
     boolean dirCheck = Files.isDirectory(finalWorkingPath);
     if (dirCheck) {
       System.setProperty("user.dir", finalWorkingPath.toAbsolutePath().toString());
