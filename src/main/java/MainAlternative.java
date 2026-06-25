@@ -63,6 +63,12 @@ public class MainAlternative {
             .toList();
 
     Path finalWorkingPath = Path.of(currentDirectory);
+    System.out.println("User: " + System.getProperty("user.name"));
+    System.out.println("User Home Dir: " + System.getProperty("user.home"));
+
+    if (pathPartsOfUpdate.getFirst().equals("~")) {
+      finalWorkingPath = finalWorkingPath.resolve(System.getProperty("user.home"));
+    }
 
     if (!pathPartsOfUpdate.getFirst().equals("")) {
       // INFO: Path is relative because the path candidate didn't start with a '/'
@@ -72,6 +78,8 @@ public class MainAlternative {
           finalWorkingPath = finalWorkingPath.resolve(finalWorkingPath.getParent());
         } else if (part.equals(".")) {
           finalWorkingPath = finalWorkingPath.resolve(part).normalize();
+        } else if (part.equals("~")) {
+          finalWorkingPath = finalWorkingPath.normalize();
         } else {
           finalWorkingPath = finalWorkingPath.resolve(part).normalize();
         }
