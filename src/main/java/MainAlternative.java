@@ -65,7 +65,8 @@ public class MainAlternative {
     Path finalWorkingPath = Path.of(currentDirectory);
 
     if (pathPartsOfUpdate.getFirst().equals("~")) {
-      finalWorkingPath = finalWorkingPath.resolve(System.getProperty("user.home"));
+      finalWorkingPath = finalWorkingPath.resolve(System.getenv("HOME"));
+      System.out.println("HOME: " + System.getenv("HOME"));
     }
 
     if (!pathPartsOfUpdate.getFirst().equals("")) {
