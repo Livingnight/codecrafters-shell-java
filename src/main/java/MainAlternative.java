@@ -55,42 +55,54 @@ public class MainAlternative {
 
     String pathSeparator = System.getProperty("file.separator");
 
-    Path updatedPathCanidate = Path.of(argList.get(0));
+    Path updatedPathCandidate = Path.of(argList.get(0));
 
-    boolean dirCheck = Files.isDirectory(updatedPathCanidate);
-    if (dirCheck) {
+    List<String> pathPartsOfUpdate =
+        Arrays.stream(argList.get(0).split(pathSeparator))
+            // .filter(isEmpty -> !isEmpty.isEmpty())
+            .toList();
 
-      List<String> pathPartsOfUpdate =
-          Arrays.stream(argList.get(0).split(pathSeparator))
-              // .filter(isEmpty -> !isEmpty.isEmpty())
-              .toList();
+    Path finalWorkingPath = Path.of(currentDirectory);
 
-      Path currentlyNormalizingPath = Path.of(currentDirectory);
-      Path finalWorkingPath = Path.of("");
+    System.out.println(
+        "Exists? "
+            + Files.isDirectory(
+                Path.of(currentDirectory).resolve(updatedPathCandidate).toAbsolutePath()));
 
-      if (!pathPartsOfUpdate.getFirst().equals("")) {
-        // INFO: Path is relative because the path candidate didn't start with a '/'
+    if (!pathPartsOfUpdate.getFirst().equals("")) {
+      // INFO: Path is relative because the path candidate didn't start with a '/'
 
-        for (String part : pathPartsOfUpdate) {
-          if (part.equals("..")) {
-            finalWorkingPath = finalWorkingPath.resolve(currentlyNormalizingPath.getParent());
-            currentlyNormalizingPath = finalWorkingPath;
-          }
-          if (part.equals(".")) {
-            finalWorkingPath = currentlyNormalizingPath.resolve(part).normalize();
-            System.out.println(finalWorkingPath);
-          }
+      for (String part : pathPartsOfUpdate) {
+        if (part.equals("..")) {
+          // finalWorkingPath = finalWorkingPath.resolve(currentlyNormalizingPath.getParent());
+          finalWorkingPath = finalWorkingPath.resolve(finalWorkingPath.getParent());
+          // currentlyNormalizingPath = finalWorkingPath;
+          System.out.println(".. : " + finalWorkingPath);
+        } else if (part.equals(".")) {
+          // finalWorkingPath = currentlyNormalizingPath.resolve(part).normalize();
+          finalWorkingPath = finalWorkingPath.resolve(part).normalize();
+          System.out.println(". : " + finalWorkingPath);
+        } else {
+          finalWorkingPath = finalWorkingPath.resolve(part).normalize();
+          // finalWorkingPath = currentlyNormalizingPath.resolve(part).normalize();
+          System.out.println("text: " + finalWorkingPath);
         }
-        System.setProperty("user.dir", finalWorkingPath.toAbsolutePath().toString());
-
-      } else {
-
-        // INFO: Path is absolute because the path candidate started with a '/'
-        System.setProperty("user.dir", finalWorkingPath.toAbsolutePath().toString());
       }
+      System.out.println("Final working path: " + finalWorkingPath.toAbsolutePath().toString());
+      System.setProperty("user.dir", finalWorkingPath.toAbsolutePath().toString());
 
     } else {
-      System.out.println("cd: " + updatedPathCanidate + ": No such file or directory");
+
+      // INFO: Path is absolute because the path candidate started with a '/'
+      System.setProperty("user.dir", finalWorkingPath.toAbsolutePath().toString());
+      System.out.println("pwd: " + System.getProperty("user.dir"));
+    }
+
+    boolean dirCheck = Files.isDirectory(finalWorkingPath);
+    if (dirCheck) {
+      System.setProperty("user.dir", finalWorkingPath.toAbsolutePath().toString());
+    } else {
+      System.out.println("cd: " + updatedPathCandidate + ": No such file or directory");
     }
   }
 
